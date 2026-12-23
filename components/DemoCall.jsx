@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { track } from '../lib/track';
 
 // Browser call to the Tallow Creek demo agent. /api/web-call (a Cloudflare Pages Function)
 // creates the call with the Retell key, so the key never reaches the browser.
@@ -18,7 +19,7 @@ export default function DemoCall({ light = false }) {
       const { RetellWebClient } = await import('retell-client-js-sdk');
       const c = new RetellWebClient();
       client.current = c;
-      c.on('call_started', () => setState('live'));
+      c.on('call_started', () => { setState('live'); track('demo_web_call_started', { page: location.pathname }); });
       c.on('call_ended', () => setState('idle'));
       c.on('error', () => { setState('error'); c.stopCall(); });
       await c.startCall({ accessToken: access_token });

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { track } from '../lib/track';
 import Script from 'next/script';
 import { LEAD_WEBHOOK, TURNSTILE_SITE_KEY, SITE } from '../lib/site';
 
@@ -37,6 +38,7 @@ export default function ContactForm({ need = 'Answering service', pkg = 'none' }
     try {
       const res = await fetch(LEAD_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       setState(res.ok ? 'sent' : 'error');
+      if (res.ok) track('generate_lead', { method: 'contact_form', page: location.pathname });
     } catch {
       setState('error');
     }
