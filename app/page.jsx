@@ -140,7 +140,7 @@ export default function Home() {
       <section className="band sky" id="about">
         <div className="wrap split" style={{ alignItems: 'center' }}>
           <div className="panel" style={{ background: '#fff' }}>
-            {SITE.ownerPhoto && <img src={SITE.ownerPhoto} alt="Andy Norman" width="480" height="480" loading="lazy" style={{ width: '100%', height: 'auto', borderRadius: 8, marginBottom: 18 }} />}
+            {SITE.ownerPhoto && <img src={SITE.ownerPhoto} alt="Andy Norman" width="600" height="600" loading="lazy" style={{ width: '100%', height: 'auto', borderRadius: 8, marginBottom: 18 }} />}
             <p style={{ font: '800 34px/1.05 var(--cond)' }}>30+ years in field service</p>
             <p style={{ marginTop: 10 }}>From engineer on the road to running the service side.</p>
           </div>
