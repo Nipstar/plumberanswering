@@ -1,7 +1,7 @@
 import { SITE } from '../../lib/site';
 
 export const metadata = {
-  title: 'Privacy Policy',
+  title: 'Privacy Policy | Answering Service for Plumbers',
   description: 'How Antek Automation handles information collected through answeringserviceforplumbers.com, the demo line and the website chat.',
   alternates: { canonical: '/privacy/' },
   robots: { index: true, follow: true },

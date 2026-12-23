@@ -3,7 +3,7 @@ import Calculator from '../../components/Calculator';
 
 export const metadata = {
   title: 'After Hours Answering Service for Plumbers',
-  description: 'Nights, weekends and holidays covered. Emergencies sorted from routine calls and sent to your on-call tech, missed calls texted back, routine jobs booked for the morning.',
+  description: 'After hours answering for plumbers. Nights, weekends and holidays covered, emergencies sent to your on-call tech, routine jobs booked for the morning.',
   alternates: { canonical: '/after-hours-answering-service-for-plumbers/' },
 };
 

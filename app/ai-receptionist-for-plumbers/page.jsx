@@ -2,7 +2,7 @@ import { PageHero, BookBand, DemoSection } from '../../components/Blocks';
 
 export const metadata = {
   title: 'AI Receptionist for Plumbers, Done for You',
-  description: 'An AI receptionist for plumbers that you don\'t have to set up. Compared with self-serve AI apps and per-minute answering services. Built, trained and managed for you.',
+  description: 'An AI receptionist for plumbers you don\'t have to set up. How it compares with self-serve AI apps and per-minute answering services. Built and run for you.',
   alternates: { canonical: '/ai-receptionist-for-plumbers/' },
 };
 

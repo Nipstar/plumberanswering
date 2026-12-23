@@ -3,7 +3,7 @@ import ContactForm from '../../components/ContactForm';
 import { SITE } from '../../lib/site';
 
 export const metadata = {
-  title: 'Book a Call with Andy',
+  title: 'Book a Call | Answering Service for Plumbers',
   description: 'Book a free call with Andy Norman to see whether a done-for-you answering service makes sense for your plumbing company.',
   alternates: { canonical: '/book/' },
 };

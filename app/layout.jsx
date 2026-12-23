@@ -9,9 +9,10 @@ import { SITE } from '../lib/site';
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: 'Answering Service for Plumbers | Done-for-You, 24/7', template: '%s | Answering Service for Plumbers' },
-  description: 'A done-for-you answering service for plumbers. Every call answered 24/7 in your company name, emergencies sent to your on-call tech, routine jobs booked. $397 a month.',
+  title: { default: 'Answering Service for Plumbers | Done-for-You, 24/7', template: '%s' },
+  description: 'Done-for-you answering service for plumbers. Calls answered 24/7 in your company name, emergencies sent to your on-call tech, jobs booked. $397 a month.',
   openGraph: { type: 'website', siteName: SITE.name, locale: 'en_US' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
   alternates: { canonical: '/' },
 };
 

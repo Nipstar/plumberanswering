@@ -3,7 +3,7 @@ import { PRICE } from '../../lib/site';
 
 export const metadata = {
   title: 'How Our Answering Service for Plumbers Works',
-  description: `From first call to go-live in ${PRICE.goLiveDays} days. We learn your company, build and train your receptionist, test it with you and run it after. You don't touch the tech.`,
+  description: `Live in ${PRICE.goLiveDays} days. We learn your plumbing company, build and train your receptionist, test it with you and run it after. You never touch the tech.`,
   alternates: { canonical: '/how-it-works/' },
 };
 

@@ -2,7 +2,7 @@ import ContactForm from '../../components/ContactForm';
 import { SITE } from '../../lib/site';
 
 export const metadata = {
-  title: 'Contact',
+  title: 'Contact | Answering Service for Plumbers',
   description: 'Get in touch with Andy Norman about a done-for-you answering service, speed to lead or follow-up calls for your plumbing company.',
   alternates: { canonical: '/contact/' },
 };

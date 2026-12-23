@@ -3,7 +3,7 @@ import { PRICE, usd } from '../../lib/site';
 
 export const metadata = {
   title: 'Speed to Lead for Plumbers: Call New Leads in a Minute',
-  description: 'We call your new web form, Angi and Thumbtack leads back in about a minute, in your company name, and book the job before another plumber gets to them.',
+  description: 'Speed to lead for plumbers. We call new web, Angi and Thumbtack leads in about a minute, in your company name, and book the job before anyone else.',
   alternates: { canonical: '/speed-to-lead/' },
 };
 

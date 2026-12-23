@@ -3,7 +3,7 @@ import { PRICE, usd } from '../../lib/site';
 
 export const metadata = {
   title: 'Estimate Follow-Up Calls for Plumbers',
-  description: 'We phone the people you\'ve quoted or worked for, in your company name. Estimates followed up, yearly jobs rebooked, and you only hear about the ones who say yes.',
+  description: 'Follow-up calls for plumbers. We chase estimates and rebook yearly jobs in your company name, and you only hear about the customers who say yes.',
   alternates: { canonical: '/follow-up-calls/' },
 };
 

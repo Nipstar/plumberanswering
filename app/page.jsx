@@ -4,7 +4,7 @@ import { PRICE, usd } from '../lib/site';
 
 export const metadata = {
   title: { absolute: 'Answering Service for Plumbers | 24/7, Done for You | $397/mo' },
-  description: 'The answering service for plumbers who can\'t get to the phone. Calls answered 24/7 in your company name, emergencies sent to your on-call tech, routine jobs booked. Built and run for you.',
+  description: 'Answering service for plumbers: every call answered 24/7 in your company name, emergencies sent to your on-call tech, jobs booked. Done for you, $397/mo.',
   alternates: { canonical: '/' },
 };
 

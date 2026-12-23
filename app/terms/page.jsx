@@ -1,7 +1,7 @@
 import { SITE, PRICE, usd } from '../../lib/site';
 
 export const metadata = {
-  title: 'Terms',
+  title: 'Terms | Answering Service for Plumbers',
   description: 'Terms for using answeringserviceforplumbers.com and the plumbing answering service.',
   alternates: { canonical: '/terms/' },
 };
