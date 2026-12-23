@@ -36,6 +36,32 @@ p{margin:0}
 .nav{display:flex;flex-wrap:wrap;gap:4px 24px}
 .nav a{color:#fff;text-decoration:none;padding:10px 0}.nav a:hover,.nav a[aria-current=page]{color:var(--sun)}
 .nav a.cta{font-weight:700}
+.nav a.book{display:none}
+.menu-btn{display:none}
+/* mobile header */
+@media (max-width:860px){
+  .top{flex-wrap:nowrap;padding:14px 18px;position:sticky;top:0;z-index:50}
+  .brand{font-size:22px}
+  .menu-btn{display:inline-flex;align-items:center;gap:10px;background:transparent;color:#fff;border:2px solid #3d63a3;border-radius:8px;padding:9px 14px;font:700 17px/1 var(--body);cursor:pointer;flex:none}
+  .menu-btn .bars{display:inline-flex;flex-direction:column;gap:4px}
+  .menu-btn .bars i{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}
+  .top.open .menu-btn .bars i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .top.open .menu-btn .bars i:nth-child(2){opacity:0}
+  .top.open .menu-btn .bars i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;flex-wrap:nowrap;gap:0;padding:4px 18px 18px;border-top:1px solid #3d63a3;box-shadow:0 16px 30px rgba(0,0,0,.25);max-height:calc(100vh - 70px);overflow:auto}
+  .top.open .nav{display:flex}
+  .nav a{padding:15px 0;border-bottom:1px solid #2b4f8c;font-size:19px}
+  .nav a.cta{border-bottom:0;margin-top:14px;text-align:center;padding:15px;border-radius:6px;background:var(--red)}
+  .nav a.book{display:block;background:#fff;color:var(--navy);margin-top:10px}
+  .nav a.cta:hover,.nav a.cta[aria-current=page]{color:#fff}.nav a.book:hover{color:var(--navy)}
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+/* fixed mobile CTA bar */
+.mcta{display:none}
+@media (max-width:860px){
+  .mcta{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--navy);box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+  .mcta .btn{text-align:center;padding:14px 10px;font-size:18px}
+}
 /* hero */
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .hero .copy{padding:clamp(36px,5vw,76px) max(5vw,18px);display:flex;flex-direction:column;justify-content:center;gap:24px}

@@ -7,6 +7,7 @@ import Footer from '../components/Footer';
 import ChatWidget from '../components/ChatWidget';
 import Analytics from '../components/Analytics';
 import ClickTracker from '../components/ClickTracker';
+import MobileCta from '../components/MobileCta';
 import { SITE } from '../lib/site';
 import { pageMeta, org, person, website, answeringService, speedToLeadService, followUpService, catalog, JsonLd } from '../lib/seo';
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }) {
         <ChatWidget />
         <Analytics />
         <ClickTracker />
+        <MobileCta />
       </body>
     </html>
   );
