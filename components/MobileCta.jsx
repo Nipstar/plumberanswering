@@ -6,27 +6,41 @@ import { SITE } from '../lib/site';
 export default function MobileCta() {
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 860px)');
+    // Finds fixed elements anywhere on the page, including inside shadow roots
+    // (the Retell chat widget renders its button there), and lifts any that sit
+    // at the bottom of the screen so they clear this bar.
     const lift = () => {
-      if (!mq.matches) return;
       const bar = document.querySelector('.mcta');
-      const h = bar ? bar.offsetHeight : 0;
-      document.querySelectorAll('body > *').forEach((el) => {
-        if (el === bar || el.closest?.('header,main,footer')) return;
-        const cs = getComputedStyle(el);
-        if (cs.position !== 'fixed') return;
-        const b = parseFloat(cs.bottom);
-        if (!Number.isNaN(b) && b < h + 4 && !el.dataset.lifted) {
-          el.style.bottom = `${b + h}px`;
-          el.dataset.lifted = '1';
-        }
+      if (!bar) return;
+      const h = mq.matches ? bar.offsetHeight : 0;
+      const seen = [];
+      const walk = (root) => {
+        root.querySelectorAll('*').forEach((el) => {
+          if (el.shadowRoot) walk(el.shadowRoot);
+          if (bar.contains(el) || el.closest?.('header,main,footer')) return;
+          const cs = getComputedStyle(el);
+          if (cs.position !== 'fixed') return;
+          if (el.dataset.liftBase === undefined) {
+            const b = parseFloat(cs.bottom);
+            if (Number.isNaN(b) || b > 200) return;
+            el.dataset.liftBase = String(b);
+          }
+          seen.push(el);
+        });
+      };
+      walk(document);
+      seen.forEach((el) => {
+        const base = parseFloat(el.dataset.liftBase);
+        el.style.setProperty('bottom', `${base + h}px`, 'important');
       });
     };
     lift();
-    const mo = new MutationObserver(lift);
-    mo.observe(document.body, { childList: true });
-    const t = setInterval(lift, 1500);
-    setTimeout(() => clearInterval(t), 15000);
-    return () => { mo.disconnect(); clearInterval(t); };
+    const mo = new MutationObserver(() => requestAnimationFrame(lift));
+    mo.observe(document.body, { childList: true, subtree: true });
+    mq.addEventListener?.('change', lift);
+    const t = setInterval(lift, 1000);
+    const stop = setTimeout(() => clearInterval(t), 20000);
+    return () => { mo.disconnect(); clearInterval(t); clearTimeout(stop); mq.removeEventListener?.('change', lift); };
   }, []);
   const ph = SITE.demoPhone;
   return (
