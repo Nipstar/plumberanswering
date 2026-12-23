@@ -1,13 +1,15 @@
 import { SITE, PRICE, usd } from '../../lib/site';
+import { pageMeta, webPage, breadcrumbs, JsonLd } from '../../lib/seo';
 
-export const metadata = {
-  title: 'Terms | Answering Service for Plumbers',
-  description: 'Terms for using answeringserviceforplumbers.com and the plumbing answering service.',
-  alternates: { canonical: '/terms/' },
-};
+const TITLE = 'Terms | Answering Service for Plumbers';
+const DESC = 'Terms for using answeringserviceforplumbers.com and the plumbing answering service.';
+export const metadata = pageMeta({ path: '/terms/', title: TITLE, description: DESC, og: 'home' });
+
 
 export default function Terms() {
   return (
+    <>
+      <JsonLd graph={[webPage({ path: '/terms/', name: TITLE, description: DESC, og: 'home' }), breadcrumbs([['Home', '/'], ['Terms', '/terms/']])]} />
     <section className="band">
       <div className="wrap stack legal measure">
         <h1>Terms</h1>
@@ -24,5 +26,6 @@ export default function Terms() {
         <p>For speed to lead and follow-up calls, you confirm the people we call have agreed to hear from you. We stop calling anyone who asks.</p>
       </div>
     </section>
+    </>
   );
 }

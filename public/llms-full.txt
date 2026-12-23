@@ -1,0 +1,90 @@
+# Answering Service for Plumbers (full)
+
+> Done-for-you answering service for US plumbing companies: calls answered 24/7 in the company's name, emergencies sent to the on-call tech, routine jobs booked. $397 a month, 1,000 minutes.
+
+Website: https://answeringserviceforplumbers.com
+Provider: Antek Automation (https://www.antekautomation.com)
+Founder: Andy Norman, Certified Retell Gold Partner, 30+ years in field service (field engineer through to service management)
+Email: hello@antekautomation.com
+Demo line: +1 737 339 9224, answered as Tallow Creek Plumbing, a made-up demo company
+Area served: United States
+Last updated: 23 December 2026
+
+## What the service is
+
+Answering Service for Plumbers answers a plumbing company's phone when nobody can, in the company's own name, 24 hours a day, including nights, weekends and holidays. It asks what a good dispatcher would ask: what is wrong, how bad it is and where the caller is. Real emergencies go to the company's on-call tech by call or text, following the company's rotation. Routine jobs are booked onto the company's calendar. The plumber gets a written summary after every call.
+
+It is done for you. Antek Automation learns how the company works, builds and trains the receptionist on its services, service area, prices and on-call rules, tests it with the owner and makes every change afterwards. The plumber never writes prompts or configures software.
+
+## How calls are handled
+
+- Emergencies: the company sets the rules. Typical emergencies are burst pipes, active flooding, sewage backup, no water, and no heat where the company covers heating.
+- Safety: a gas smell, carbon monoxide, fire or water near electrics gets a safety line first (leave, then call 911 or the utility) before any questions.
+- On-call alerts: the on-call tech is alerted by call or text following the company's rotation. A backup contact is agreed at setup in case the tech does not answer.
+- Routine jobs: booked onto the company's calendar; the caller is told the office will confirm a time.
+- Prices: quoted only if the company supplies them and wants them quoted. It never invents a price.
+- AI disclosure: if a caller asks, it says it is an AI. It never pretends to be the owner.
+- Coverage options: every call, after hours only, or only when the company does not pick up. The company keeps its existing number and forwards it.
+- Missed call text back: if a caller still hangs up or a call drops, they get a text from the company. Switched on once the number is registered for business texting (A2P 10DLC), usually 1 to 3 weeks.
+
+## Pricing
+
+- Answering service: $397 a month with 1,000 minutes included, then $0.35 a minute, with a warning before the allowance is reached.
+- 12-month plan: $397 setup, waived for the first 5 companies.
+- Month to month: $1,200 setup, 30 days' notice to cancel.
+- Go-live guarantee: live within 14 days of receiving the company's details, or the setup fee is refunded. The clock counts once the receptionist passes agreed test calls. Text back is outside the guarantee.
+- Speed to lead: $147 a month added to the answering service (no extra setup, uses the 1,000 minutes), or $297 a month on its own with $497 setup and 500 minutes, then $0.35 a minute.
+- Follow-up calls: same pricing as speed to lead.
+
+Comparison: most traditional answering services bill per minute or per call, so the bill climbs in a company's busiest weeks. Self-serve AI receptionist apps charge a monthly fee plus usage and leave setup and changes to the owner.
+
+## Speed to lead
+
+Lead sites such as Angi and Thumbtack often send the same request to several plumbers, and homeowners tend to book whoever calls first. The speed-to-lead service calls new leads in about a minute, in the company's name, finds out what they need and how urgent it is, checks they are in the service area, and books the job onto the calendar. It works with website forms or any form that sends an email, Angi and Thumbtack lead emails, and Facebook and Google lead forms. It only calls people who asked to be contacted, and form permission wording is checked before it is switched on.
+
+## Follow-up calls
+
+Follow-up calls phone people the company has quoted or worked for, in the company's name. Four common uses: chasing an estimate two or three days after it is sent; rebooking yearly jobs such as water heater flushes, drain cleaning and backflow tests; checking a job went well the day after; and waking up past customers. Calls happen on weekday daytimes in the customer's time zone, with two tries and then it stops. Anyone who says no is never called again. Yeses go on the calendar and a summary goes to the company.
+
+## How setup works
+
+1. We learn your company: a call with Andy and a short form covering services, service area, hours, emergency rules, the on-call rotation and how jobs are booked.
+2. We build and train it: the receptionist answers in the company name, asks the company's questions and follows its rules.
+3. We test it together: test calls on real job types, emergencies included, with changes made before any customer hears it.
+4. You go live: the company forwards its number, all the time or only when it does not pick up.
+5. We keep it running: changes by email, and calls are checked so problems are fixed early.
+
+## Frequently asked questions
+
+Q: What is an answering service for plumbers?
+A: A service that answers a plumbing company's phone when the team cannot, in the company's name, 24 hours a day. This one triages emergencies to the on-call tech, books routine jobs and sends a summary after every call.
+
+Q: How much does an answering service for plumbers cost?
+A: This one is $397 a month with 1,000 minutes, then $0.35 a minute. Setup is $397 on a 12-month plan (waived for the first 5 companies) or $1,200 month to month.
+
+Q: Is it a 24/7 answering service?
+A: Yes, including nights, weekends and holidays. It can also answer only after hours or only when the company does not pick up.
+
+Q: Can I keep my business number?
+A: Yes. The existing number is forwarded, so customers dial the same number as always.
+
+Q: Will callers know it is AI?
+A: If they ask, it tells them.
+
+Q: How long does setup take?
+A: Live within 14 days of receiving the company's details, or the setup fee is refunded.
+
+Q: Does it work with my calendar or job software?
+A: It books into the company's calendar, and common field service tools are connected where they allow it. This is checked on the setup call.
+
+## Pages
+
+- Home: https://answeringserviceforplumbers.com/
+- After hours answering service for plumbers: https://answeringserviceforplumbers.com/after-hours-answering-service-for-plumbers/
+- AI receptionist for plumbers: https://answeringserviceforplumbers.com/ai-receptionist-for-plumbers/
+- Speed to lead for plumbers: https://answeringserviceforplumbers.com/speed-to-lead/
+- Estimate follow-up calls for plumbers: https://answeringserviceforplumbers.com/follow-up-calls/
+- Pricing: https://answeringserviceforplumbers.com/pricing/
+- How it works: https://answeringserviceforplumbers.com/how-it-works/
+- Book a call: https://answeringserviceforplumbers.com/book/
+- Contact: https://answeringserviceforplumbers.com/contact/

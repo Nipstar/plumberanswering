@@ -108,10 +108,9 @@ export function PageHero({ eyebrow, title, lead, children }) {
 }
 
 export function Faq({ items }) {
-  const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  // Structured data for these questions is emitted once per page in its JSON-LD graph (lib/seo.js faqPage).
   return (
     <div style={{ borderTop: '2px solid var(--ink)' }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       {items.map(([q, a], i) => (
         <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>
       ))}

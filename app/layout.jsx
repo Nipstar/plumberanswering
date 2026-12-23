@@ -6,33 +6,35 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ChatWidget from '../components/ChatWidget';
 import { SITE } from '../lib/site';
+import { pageMeta, org, person, website, answeringService, speedToLeadService, followUpService, catalog, JsonLd } from '../lib/seo';
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
+  ...pageMeta({ path: '/', title: 'Answering Service for Plumbers | Done-for-You, 24/7', description: 'Done-for-you answering service for plumbers. Calls answered 24/7 in your company name, emergencies sent to your on-call tech, jobs booked. $397 a month.' }),
   title: { default: 'Answering Service for Plumbers | Done-for-You, 24/7', template: '%s' },
-  description: 'Done-for-you answering service for plumbers. Calls answered 24/7 in your company name, emergencies sent to your on-call tech, jobs booked. $397 a month.',
-  openGraph: { type: 'website', siteName: SITE.name, locale: 'en_US' },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
-  alternates: { canonical: '/' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  icons: { icon: '/logo.png', apple: '/apple-touch-icon.png' },
+  authors: [{ name: SITE.owner }],
+  creator: SITE.company,
+  category: 'Business services',
 };
 
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#0a2a5e' };
 
-const orgLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'Organization', '@id': SITE.url + '/#org', name: SITE.name, url: SITE.url, email: SITE.email,
-      parentOrganization: { '@type': 'Organization', name: SITE.company, url: SITE.companyUrl },
-      founder: { '@type': 'Person', name: SITE.owner } },
-    { '@type': 'WebSite', '@id': SITE.url + '/#website', url: SITE.url, name: SITE.name, inLanguage: 'en-US', publisher: { '@id': SITE.url + '/#org' } },
-  ],
-};
+const siteGraph = [
+  { ...org, hasOfferCatalog: catalog },
+  person,
+  website,
+  answeringService,
+  speedToLeadService,
+  followUpService,
+];
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en-US">
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+        <JsonLd graph={siteGraph} />
         <Header />
         <main>{children}</main>
         <Footer />

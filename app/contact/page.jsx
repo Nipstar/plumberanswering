@@ -1,14 +1,16 @@
 import ContactForm from '../../components/ContactForm';
+import { pageMeta, webPage, breadcrumbs, JsonLd } from '../../lib/seo';
 import { SITE } from '../../lib/site';
 
-export const metadata = {
-  title: 'Contact | Answering Service for Plumbers',
-  description: 'Get in touch with Andy Norman about a done-for-you answering service, speed to lead or follow-up calls for your plumbing company.',
-  alternates: { canonical: '/contact/' },
-};
+const TITLE = 'Contact | Answering Service for Plumbers';
+const DESC = 'Get in touch with Andy Norman about a done-for-you answering service, speed to lead or follow-up calls for your plumbing company.';
+export const metadata = pageMeta({ path: '/contact/', title: TITLE, description: DESC, og: 'book' });
+
 
 export default function Contact() {
   return (
+    <>
+      <JsonLd graph={[webPage({ path: '/contact/', name: TITLE, description: DESC, og: 'book', type: 'ContactPage' }), breadcrumbs([['Home', '/'], ['Contact', '/contact/']])]} />
     <section className="band">
       <div className="wrap split">
         <div className="stack">
@@ -20,5 +22,6 @@ export default function Contact() {
         <ContactForm />
       </div>
     </section>
+    </>
   );
 }

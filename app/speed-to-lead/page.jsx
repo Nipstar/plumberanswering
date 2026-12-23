@@ -1,11 +1,19 @@
-import { PageHero, BookBand } from '../../components/Blocks';
+import { PageHero, BookBand , Faq } from '../../components/Blocks';
+import { pageMeta, webPage, breadcrumbs, JsonLd, faqPage, speedToLeadService } from '../../lib/seo';
 import { PRICE, usd } from '../../lib/site';
 
-export const metadata = {
-  title: 'Speed to Lead for Plumbers: Call New Leads in a Minute',
-  description: 'Speed to lead for plumbers. We call new web, Angi and Thumbtack leads in about a minute, in your company name, and book the job before anyone else.',
-  alternates: { canonical: '/speed-to-lead/' },
-};
+const TITLE = 'Speed to Lead for Plumbers: Call New Leads in a Minute';
+const DESC = 'Speed to lead for plumbers. We call new web, Angi and Thumbtack leads in about a minute, in your company name, and book the job before anyone else.';
+export const metadata = pageMeta({ path: '/speed-to-lead/', title: TITLE, description: DESC, og: 'speed-to-lead' });
+
+const FAQ = [
+  ['What is speed to lead?', 'How quickly you contact a new lead after they ask for a quote. Lead sites often send the same request to several plumbers, and the homeowner usually books whoever calls first.'],
+  ['How fast do you call new leads?', 'In about a minute, in your company name, at any hour your rules allow.'],
+  ['Which lead sources does it work with?', 'Your website form or any form that emails you, Angi and Thumbtack lead emails, and Facebook and Google lead forms. We check yours on the setup call.'],
+  ['Is calling leads this way allowed?', 'We only call people who asked you to contact them, and we check your forms have the right permission wording before we switch it on.'],
+  ['How much does speed to lead cost?', `${usd(PRICE.addOnMonthly)} a month added to the answering service, or ${usd(PRICE.standaloneMonthly)} a month on its own with a ${usd(PRICE.standaloneSetup)} setup fee and ${PRICE.standaloneMinutes} minutes.`],
+];
+
 
 const RACE = [
   ['2:03 PM', 'Homeowner sends a water heater request', '8%', 'var(--sun)'],
@@ -17,6 +25,7 @@ const RACE = [
 export default function SpeedToLead() {
   return (
     <>
+      <JsonLd graph={[webPage({ path: '/speed-to-lead/', name: TITLE, description: DESC, og: 'speed-to-lead', about: speedToLeadService['@id'] }), breadcrumbs([['Home', '/'], ['Speed to lead', '/speed-to-lead/']]), faqPage(FAQ)]} />
       <PageHero eyebrow="Speed to lead for plumbers" title="You paid for the lead. Be the first plumber to call it."
         lead="When a web form or an Angi or Thumbtack lead comes in, we call them back in about a minute, in your company's name. We find out what they need and book the job while they're still looking.">
         <div className="stack" style={{ gap: 0 }}>
@@ -69,6 +78,12 @@ export default function SpeedToLead() {
             <div className="card panel"><p>Added to the answering service</p><p className="price">{usd(PRICE.addOnMonthly)}/mo</p><p>No extra setup. Uses your {PRICE.minutes.toLocaleString('en-US')} minutes.</p></div>
             <div className="card panel"><p>On its own</p><p className="price">{usd(PRICE.standaloneMonthly)}/mo</p><p>{usd(PRICE.standaloneSetup)} setup. {PRICE.standaloneMinutes} minutes, then {usd(PRICE.overagePerMin)} a minute.</p></div>
           </div>
+        </div>
+      </section>
+      <section className="band">
+        <div className="wrap split">
+          <h2>Speed to lead questions</h2>
+          <Faq items={FAQ} />
         </div>
       </section>
       <BookBand title="Stop paying for leads someone else books." />
