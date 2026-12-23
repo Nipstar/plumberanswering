@@ -10,7 +10,14 @@ export default function ChatWidget() {
       strategy="lazyOnload"
       data-public-key={RETELL.publicKey}
       data-agent-id={RETELL.chatAgentId}
-      data-title="Questions? Ask here"
+      data-title="Answering Service for Plumbers"
+      data-fab-text="Ask me how it works"
+      data-popup-message="Losing calls while you're on a job? Ask me anything, or I can book you a call with Andy."
+      data-bot-name="Andy's assistant"
+      data-show-ai-popup-time="8"
+      data-logo-url="https://answeringserviceforplumbers.com/logo.png"
+      data-theme-color="#0a2a5e"
+      data-component-color="#d3281a"
     />
   );
 }
