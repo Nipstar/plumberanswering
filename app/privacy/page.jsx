@@ -1,14 +1,15 @@
 import { SITE } from '../../lib/site';
+import { pageMeta, webPage, breadcrumbs, JsonLd } from '../../lib/seo';
 
-export const metadata = {
-  title: 'Privacy Policy',
-  description: 'How Antek Automation handles information collected through answeringserviceforplumbers.com, the demo line and the website chat.',
-  alternates: { canonical: '/privacy/' },
-  robots: { index: true, follow: true },
-};
+const TITLE = 'Privacy Policy | Answering Service for Plumbers';
+const DESC = 'How Antek Automation handles information collected through answeringserviceforplumbers.com, the demo line and the website chat.';
+export const metadata = pageMeta({ path: '/privacy/', title: TITLE, description: DESC, og: 'home' });
+
 
 export default function Privacy() {
   return (
+    <>
+      <JsonLd graph={[webPage({ path: '/privacy/', name: TITLE, description: DESC, og: 'home' }), breadcrumbs([['Home', '/'], ['Privacy policy', '/privacy/']])]} />
     <section className="band">
       <div className="wrap stack legal measure">
         <h1>Privacy policy</h1>
@@ -33,5 +34,6 @@ export default function Privacy() {
         <p>You can ask for a copy of your information, or ask us to correct or delete it, by emailing <a href={'mailto:' + SITE.email}>{SITE.email}</a>.</p>
       </div>
     </section>
+    </>
   );
 }

@@ -1,12 +1,13 @@
 import Script from 'next/script';
+import { pageMeta, webPage, breadcrumbs, JsonLd } from '../../lib/seo';
 import ContactForm from '../../components/ContactForm';
+import { Reviews } from '../../components/Blocks';
 import { SITE } from '../../lib/site';
 
-export const metadata = {
-  title: 'Book a Call with Andy',
-  description: 'Book a free call with Andy Norman to see whether a done-for-you answering service makes sense for your plumbing company.',
-  alternates: { canonical: '/book/' },
-};
+const TITLE = 'Book a Call | Answering Service for Plumbers';
+const DESC = 'Book a free call with Andy Norman to see whether a done-for-you answering service makes sense for your plumbing company.';
+export const metadata = pageMeta({ path: '/book/', title: TITLE, description: DESC, og: 'book' });
+
 
 // Same Cal.com event as the website chat agent books into.
 const CAL = `(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
@@ -17,6 +18,7 @@ Cal.ns["30min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});`;
 export default function Book() {
   return (
     <>
+      <JsonLd graph={[webPage({ path: '/book/', name: TITLE, description: DESC, og: 'book', type: 'ContactPage' }), breadcrumbs([['Home', '/'], ['Book a call', '/book/']])]} />
       <section className="band dark">
         <div className="wrap stack" style={{ gap: 18 }}>
           <h1>Book a call with Andy</h1>
@@ -29,7 +31,8 @@ export default function Book() {
           <Script id="cal-embed" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: CAL }} />
         </div>
       </section>
-      <section className="band sky">
+      <Reviews limit={3} tint />
+      <section className="band">
         <div className="wrap split">
           <div className="stack">
             <h2>Rather send a message?</h2>

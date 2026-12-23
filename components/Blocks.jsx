@@ -1,4 +1,5 @@
 import DemoCall from './DemoCall';
+import { REVIEWS, GOOGLE } from '../lib/reviews';
 import { SITE, PRICE, usd } from '../lib/site';
 
 export function HeroArt() {
@@ -108,13 +109,44 @@ export function PageHero({ eyebrow, title, lead, children }) {
 }
 
 export function Faq({ items }) {
-  const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  // Structured data for these questions is emitted once per page in its JSON-LD graph (lib/seo.js faqPage).
   return (
     <div style={{ borderTop: '2px solid var(--ink)' }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       {items.map(([q, a], i) => (
         <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>
       ))}
     </div>
+  );
+}
+
+// Real Google reviews of Antek Automation. Deliberately no Review/AggregateRating schema:
+// Google treats reviews a business shows about itself as self-serving markup.
+export function Reviews({ limit = 5, tint = false }) {
+  const list = REVIEWS.slice(0, limit);
+  return (
+    <section className={'band' + (tint ? ' sky' : '')} id="reviews">
+      <div className="wrap stack" style={{ gap: 28 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'end', gap: 16 }}>
+          <div className="stack" style={{ gap: 8 }}>
+            <h2>What people say about working with Andy</h2>
+            <p className="muted measure">Google reviews of {GOOGLE.name}, the company behind this service, from clients of its automation and AI voice agent work.</p>
+          </div>
+          <a href={GOOGLE.url} target="_blank" rel="noopener" style={{ textDecoration: 'none', color: 'inherit' }}>
+            <span style={{ font: '800 40px/1 var(--cond)', color: 'var(--navy)' }}>{GOOGLE.rating.toFixed(1)}</span>{' '}
+            <span aria-hidden="true" style={{ color: 'var(--sun)', fontSize: 26, letterSpacing: 2 }}>★★★★★</span>
+            <span className="small muted" style={{ display: 'block' }}>{GOOGLE.count} reviews on Google</span>
+          </a>
+        </div>
+        <div className="cards">
+          {list.map((r) => (
+            <figure key={r.name} className="card panel" style={{ margin: 0, background: '#fff' }}>
+              <span aria-label="5 out of 5 stars" style={{ color: 'var(--sun)', fontSize: 20, letterSpacing: 2 }}>★★★★★</span>
+              <blockquote style={{ margin: 0 }}><p>{r.text}</p></blockquote>
+              <figcaption style={{ marginTop: 'auto' }}><strong>{r.name}</strong> <span className="small muted">· Google review, {r.date}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

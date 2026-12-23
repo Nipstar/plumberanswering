@@ -29,3 +29,9 @@ npm run dev        # Next dev server
 npm run build      # static export to out/
 npm start          # wrangler dev (needs .dev.vars with RETELL_API_KEY)
 ```
+
+## SEO and GEO files
+- `public/llms.txt`, `public/llms-full.txt`: AI-readable summary; update prices here too if they change.
+- `public/og/*.png`, `public/logo.png`: built by `python3 scripts/make-og.py` (Pillow + fonttools).
+- Structured data lives in `lib/seo.js` (site-wide graph in `app/layout.jsx`, per-page WebPage, BreadcrumbList, FAQPage, HowTo).
+- `public/_headers`: security and cache headers.

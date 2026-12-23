@@ -1,12 +1,25 @@
 import Calculator from '../components/Calculator';
-import { HeroArt, DemoSection, PriceCards, BookBand, Faq } from '../components/Blocks';
-import { PRICE, usd } from '../lib/site';
+import { HeroArt, DemoSection, PriceCards, BookBand, Faq, Reviews } from '../components/Blocks';
+import { PRICE, usd, SITE } from '../lib/site';
+import { pageMeta, webPage, faqPage, JsonLd, SVC_ID } from '../lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Answering Service for Plumbers | 24/7, Done for You | $397/mo' },
-  description: 'The answering service for plumbers who can\'t get to the phone. Calls answered 24/7 in your company name, emergencies sent to your on-call tech, routine jobs booked. Built and run for you.',
-  alternates: { canonical: '/' },
-};
+const TITLE = 'Answering Service for Plumbers | 24/7, Done for You | $397/mo';
+const DESC = 'Answering service for plumbers: every call answered 24/7 in your company name, emergencies sent to your on-call tech, jobs booked. Done for you, $397/mo.';
+export const metadata = pageMeta({ path: '/', title: TITLE, description: DESC, og: 'home' });
+
+const MIN = PRICE.minutes.toLocaleString('en-US');
+const FAQ = [
+  ['What is an answering service for plumbers?', `It answers your phone when you can't, in your company's name, 24 hours a day. Ours asks what's wrong, how urgent it is and where the caller is, sends real emergencies to your on-call tech, books routine jobs onto your calendar and sends you a summary of every call.`],
+  ['How much does an answering service for plumbers cost?', `Ours is ${usd(PRICE.monthly)} a month with ${MIN} minutes included, then ${usd(PRICE.overagePerMin)} a minute, and we warn you before you get there. Setup is ${usd(PRICE.setup12)} on a 12-month plan, waived for the first ${PRICE.foundingSpots} companies, or ${usd(PRICE.setupMonthly)} month to month. Traditional call centers usually bill every minute or every call.`],
+  ['Will callers know it\'s AI?', 'If they ask, it tells them. It never pretends to be you. Most people with water on the floor just want to know someone is on the way.'],
+  ['Is it a 24/7 answering service?', 'Yes. Nights, weekends and holidays. You can also have it answer only after hours, or only when you don\'t pick up.'],
+  ['How does it handle plumbing emergencies?', 'You set the rules. Burst pipes, active flooding, sewage backup and no water are typical emergencies. Gas smells, carbon monoxide, fire or water near electrics get a safety line first. Emergencies go to your on-call tech by call or text, following your rotation.'],
+  ['Can I keep my business number?', 'Yes. You forward your existing number to us, all the time or only when you don\'t answer. Customers dial what they\'ve always dialed.'],
+  ['Does it quote prices?', 'Only the prices you give it, and only if you want it to. It never makes up a number.'],
+  ['How long does setup take?', `Live within ${PRICE.goLiveDays} days of us getting your details, or your setup fee back. Missed call text back follows once your number is registered for business texting, usually 1 to 3 weeks.`],
+  ['Who builds and looks after it?', 'Andy Norman, who has spent more than 30 years in field service and is a Certified Retell Gold Partner. He builds your receptionist, tests it with you and makes every change you ask for.'],
+];
+
 
 const LOG = [
   ['9:14 AM', 'Water heater is out', 'Missed. No voicemail.', '-$1,900', '#b81f12'],
@@ -40,14 +53,9 @@ function Convo({ lines, color, bg }) {
 }
 
 export default function Home() {
-  const svc = {
-    '@context': 'https://schema.org', '@type': 'Service', name: 'Answering service for plumbers', serviceType: 'Telephone answering service',
-    areaServed: 'US', provider: { '@id': 'https://answeringserviceforplumbers.com/#org' },
-    offers: { '@type': 'Offer', price: String(PRICE.monthly), priceCurrency: 'USD', description: `${PRICE.minutes.toLocaleString('en-US')} minutes a month included` },
-  };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(svc) }} />
+      <JsonLd graph={[webPage({ path: '/', name: TITLE, description: DESC, about: SVC_ID }), faqPage(FAQ)]} />
       <section className="dark hero">
         <div className="copy">
           <h1>The answering service for plumbers who can't get to the phone</h1>
@@ -129,9 +137,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band sky">
+      <section className="band sky" id="about">
         <div className="wrap split" style={{ alignItems: 'center' }}>
           <div className="panel" style={{ background: '#fff' }}>
+            {SITE.ownerPhoto && <img src={SITE.ownerPhoto} alt="Andy Norman" width="480" height="480" loading="lazy" style={{ width: '100%', height: 'auto', borderRadius: 8, marginBottom: 18 }} />}
             <p style={{ font: '800 34px/1.05 var(--cond)' }}>30+ years in field service</p>
             <p style={{ marginTop: 10 }}>From engineer on the road to running the service side.</p>
           </div>
@@ -154,16 +163,11 @@ export default function Home() {
       <section className="band" style={{ paddingTop: 0 }}>
         <div className="wrap split">
           <h2>Straight answers about our plumbing answering service</h2>
-          <Faq items={[
-            ['Will callers know it\'s AI?', 'If they ask, it tells them. Most people with a leak just want someone on the way.'],
-            ['Is it a 24/7 answering service?', 'Yes. Nights, weekends and holidays. You can also have it answer only after hours, or only when you don\'t pick up.'],
-            ['Can I keep my number?', 'Yes. You forward your existing number to us. Customers dial what they\'ve always dialed.'],
-            ['Does it quote prices?', 'Only the ones you give it, and only if you want it to. It never makes up a number.'],
-            ['How much does an answering service for plumbers cost?', `Ours is ${usd(PRICE.monthly)} a month with ${PRICE.minutes.toLocaleString('en-US')} minutes, then ${usd(PRICE.overagePerMin)} a minute, and we warn you before you get there. Traditional services usually bill every minute.`],
-          ]} />
+          <Faq items={FAQ} />
         </div>
       </section>
 
+      <Reviews />
       <BookBand />
     </>
   );
