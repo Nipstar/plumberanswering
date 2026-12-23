@@ -5,6 +5,8 @@ import './globals.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ChatWidget from '../components/ChatWidget';
+import Analytics from '../components/Analytics';
+import ClickTracker from '../components/ClickTracker';
 import { SITE } from '../lib/site';
 import { pageMeta, org, person, website, answeringService, speedToLeadService, followUpService, catalog, JsonLd } from '../lib/seo';
 
@@ -39,6 +41,8 @@ export default function RootLayout({ children }) {
         <main>{children}</main>
         <Footer />
         <ChatWidget />
+        <Analytics />
+        <ClickTracker />
       </body>
     </html>
   );

@@ -21,11 +21,12 @@ export default function Privacy() {
           <li><strong>Demo calls and website chat:</strong> the call recording or chat transcript, a summary, and the phone number you call from. Demo calls tell you they are recorded.</li>
           <li><strong>Bookings:</strong> the details you give when you book a call through Cal.com.</li>
           <li><strong>Basic site data:</strong> security checks by Cloudflare Turnstile and standard server logs.</li>
+          <li><strong>Analytics:</strong> Google Analytics and Microsoft Clarity record how visitors use the site, such as pages viewed, clicks and scrolling, using cookies. Clarity may record anonymised session replays; form fields are masked. You can block these with your browser's cookie or tracking settings.</li>
         </ul>
         <h2>Why we use it</h2>
         <p>To reply to you, run the demo, book and hold calls, and improve the service. We don't sell your information and we don't add you to marketing lists without asking.</p>
         <h2>Who handles it for us</h2>
-        <p>Cloudflare (hosting and security), Retell AI (voice and chat agents), Cal.com (booking), Google (email) and our own automation server. Some of these are in the United States.</p>
+        <p>Cloudflare (hosting and security), Retell AI (voice and chat agents), Cal.com (booking), Google (email and analytics), Microsoft (Clarity analytics) and our own automation server. Some of these are in the United States.</p>
         <h2>How long we keep it</h2>
         <p>Enquiries and demo records are kept for up to 24 months, then deleted, unless you become a customer.</p>
         <h2>Text messages</h2>
