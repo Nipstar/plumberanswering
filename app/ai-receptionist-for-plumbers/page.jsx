@@ -1,4 +1,4 @@
-import { PageHero, BookBand, DemoSection , Faq } from '../../components/Blocks';
+import { PageHero, BookBand, DemoSection , Faq, Reviews } from '../../components/Blocks';
 import { pageMeta, webPage, breadcrumbs, JsonLd, faqPage, SVC_ID } from '../../lib/seo';
 
 const TITLE = 'AI Receptionist for Plumbers, Done for You';
@@ -56,6 +56,7 @@ export default function AiReceptionist() {
           <Faq items={FAQ} />
         </div>
       </section>
+      <Reviews limit={3} tint />
       <BookBand />
     </>
   );

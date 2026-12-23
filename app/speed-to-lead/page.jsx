@@ -1,4 +1,4 @@
-import { PageHero, BookBand , Faq } from '../../components/Blocks';
+import { PageHero, BookBand , Faq, Reviews } from '../../components/Blocks';
 import { pageMeta, webPage, breadcrumbs, JsonLd, faqPage, speedToLeadService } from '../../lib/seo';
 import { PRICE, usd } from '../../lib/site';
 
@@ -86,6 +86,7 @@ export default function SpeedToLead() {
           <Faq items={FAQ} />
         </div>
       </section>
+      <Reviews limit={3} tint />
       <BookBand title="Stop paying for leads someone else books." />
     </>
   );

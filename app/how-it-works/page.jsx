@@ -1,4 +1,4 @@
-import { PageHero, BookBand, DemoSection , Faq } from '../../components/Blocks';
+import { PageHero, BookBand, DemoSection , Faq, Reviews } from '../../components/Blocks';
 import { pageMeta, webPage, breadcrumbs, JsonLd, faqPage, SVC_ID } from '../../lib/seo';
 import { PRICE } from '../../lib/site';
 
@@ -63,6 +63,7 @@ export default function HowItWorks() {
           <Faq items={FAQ} />
         </div>
       </section>
+      <Reviews limit={3} />
       <BookBand />
     </>
   );

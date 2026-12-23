@@ -1,6 +1,7 @@
 import Script from 'next/script';
 import { pageMeta, webPage, breadcrumbs, JsonLd } from '../../lib/seo';
 import ContactForm from '../../components/ContactForm';
+import { Reviews } from '../../components/Blocks';
 import { SITE } from '../../lib/site';
 
 const TITLE = 'Book a Call | Answering Service for Plumbers';
@@ -30,7 +31,8 @@ export default function Book() {
           <Script id="cal-embed" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: CAL }} />
         </div>
       </section>
-      <section className="band sky">
+      <Reviews limit={3} tint />
+      <section className="band">
         <div className="wrap split">
           <div className="stack">
             <h2>Rather send a message?</h2>

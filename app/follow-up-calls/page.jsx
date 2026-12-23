@@ -1,4 +1,4 @@
-import { PageHero, BookBand , Faq } from '../../components/Blocks';
+import { PageHero, BookBand , Faq, Reviews } from '../../components/Blocks';
 import { pageMeta, webPage, breadcrumbs, JsonLd, faqPage, followUpService } from '../../lib/seo';
 import { PRICE, usd } from '../../lib/site';
 
@@ -97,6 +97,7 @@ export default function FollowUps() {
           <Faq items={FAQ} />
         </div>
       </section>
+      <Reviews limit={3} />
       <BookBand title="Send us last month's quotes. We'll show you who's still interested." />
     </>
   );

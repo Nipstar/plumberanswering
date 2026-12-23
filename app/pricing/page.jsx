@@ -1,4 +1,4 @@
-import { PageHero, PriceCards, BookBand, Faq } from '../../components/Blocks';
+import { PageHero, PriceCards, BookBand, Faq, Reviews } from '../../components/Blocks';
 import { pageMeta, webPage, breadcrumbs, JsonLd, faqPage, SVC_ID } from '../../lib/seo';
 import { PRICE, usd } from '../../lib/site';
 
@@ -70,6 +70,7 @@ export default function Pricing() {
           <Faq items={FAQ} />
         </div>
       </section>
+      <Reviews limit={3} tint />
       <BookBand title="Want to know if the numbers work for your company? Ask Andy." />
     </>
   );
