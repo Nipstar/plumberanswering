@@ -3,21 +3,21 @@
 US exact-match site for Antek Automation's done-for-you answering service for plumbers.
 
 ## Stack
-- Next.js static export (`output: 'export'`), deployed on Cloudflare Pages.
-- `functions/api/web-call.js` is a Pages Function that creates a Retell web call for the in-browser demo.
+- Next.js static export (`output: 'export'`) served as static assets by a Cloudflare Worker (`wrangler.jsonc`).
+- `worker/index.js` handles `POST /api/web-call/` (creates a Retell web call for the in-browser demo) and redirects www to the bare domain.
 - Website chat: Retell widget (public key + chat agent id in `lib/site.js`).
 - Contact form posts to the n8n "Antek network lead" webhook with Cloudflare Turnstile.
 
-## Cloudflare Pages settings
+## Cloudflare Workers Builds settings
+- Branch: `main`
 - Build command: `npm run build`
-- Output directory: `out`
-- Node: 20+
-- Secret: `RETELL_API_KEY` (Antek workspace key, Production and Preview)
+- Deploy command: `npx wrangler deploy`
+- Runtime secret on the Worker: `RETELL_API_KEY` (type Secret, not a build variable)
 
 ## Retell
 - Voice demo agent: `agent_f1c213e5946a0c8a7089091429` (Tallow Creek Plumbing), on +1 737 339 9224 and the web demo, both `latest_published`.
 - Chat agent: `agent_f5d6aed63ce2d02c2d28d1e55b`, books into Cal.com.
-- Add `answeringserviceforplumbers.com` and `plumberanswering.pages.dev` to the public key's allowed domains.
+- Add `answeringserviceforplumbers.com` to the public key's allowed domains.
 
 ## Edit prices and contact details
 Everything lives in `lib/site.js` (`SITE`, `PRICE`).
@@ -27,5 +27,5 @@ Everything lives in `lib/site.js` (`SITE`, `PRICE`).
 npm install
 npm run dev        # Next dev server
 npm run build      # static export to out/
-npm start          # wrangler pages dev out (tests the Function, needs .dev.vars with RETELL_API_KEY)
+npm start          # wrangler dev (needs .dev.vars with RETELL_API_KEY)
 ```

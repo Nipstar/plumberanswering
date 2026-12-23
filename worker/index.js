@@ -1,16 +1,17 @@
-// Cloudflare Pages Function: POST /api/web-call/
+// Cloudflare Worker: serves the static export in ./out and handles POST /api/web-call/
 // Creates a Retell browser call to the Tallow Creek demo agent and returns its access token.
-// Needs the secret RETELL_API_KEY set in the Pages project (Settings, Variables and Secrets).
+// Needs the Worker secret RETELL_API_KEY (Settings, Variables and Secrets, type Secret).
 
 const AGENT_ID = 'agent_f1c213e5946a0c8a7089091429';
-const ALLOWED = ['https://answeringserviceforplumbers.com', 'https://www.answeringserviceforplumbers.com', 'https://plumberanswering.pages.dev'];
+const ALLOWED = ['https://answeringserviceforplumbers.com', 'https://www.answeringserviceforplumbers.com'];
+const DEV = /^https:\/\/([a-z0-9-]+-)?plumberanswering\.[a-z0-9-]+\.workers\.dev$/;
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
-export async function onRequestPost({ request, env }) {
+async function webCall(request, env) {
+  if (request.method !== 'POST') return json({ error: 'method' }, 405);
   const origin = request.headers.get('Origin') || '';
-  const ok = ALLOWED.includes(origin) || /^https:\/\/[a-z0-9-]+\.plumberanswering\.pages\.dev$/.test(origin);
-  if (!ok) return json({ error: 'forbidden' }, 403);
+  if (!ALLOWED.includes(origin) && !DEV.test(origin)) return json({ error: 'forbidden' }, 403);
   if (!env.RETELL_API_KEY) return json({ error: 'not configured' }, 500);
 
   let page = '';
@@ -27,4 +28,14 @@ export async function onRequestPost({ request, env }) {
   return json({ access_token: data.access_token });
 }
 
-export const onRequest = () => json({ error: 'method' }, 405);
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.hostname === 'www.answeringserviceforplumbers.com') {
+      url.hostname = 'answeringserviceforplumbers.com';
+      return Response.redirect(url.toString(), 301);
+    }
+    if (url.pathname === '/api/web-call' || url.pathname === '/api/web-call/') return webCall(request, env);
+    return env.ASSETS.fetch(request);
+  },
+};
